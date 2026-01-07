@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Riti ❤️ Sarvesh</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#ff4b6e,#ff9a9e);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+.card{
+  background:rgba(255,255,255,0.2);
+  padding:28px;
+  border-radius:25px;
+  box-shadow:0 18px 45px rgba(0,0,0,0.3);
+  max-width:360px;
+  z-index:2;
+}
+img{
+  width:100%;
+  border-radius:20px;
+  border:3px solid rgba(255,255,255,0.7);
+  margin-bottom:15px;
+}
+h1{font-size:2.2em;}
+p{font-size:1.1em;}
+.heart{
+  font-size:2.6em;
+  animation:beat 1s infinite;
+}
+@keyframes beat{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.25);}
+}
+button{
+  margin:8px;
+  padding:12px 26px;
+  font-size:1em;
+  border-radius:30px;
+  border:none;
+  cursor:pointer;
+}
+.yes{background:white;color:#ff3f6c;}
+.no{background:#ff3f6c;color:white;}
+#message{margin-top:10px;font-style:italic;}
+
+.firework{
+  position:absolute;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  animation:explode 1.2s ease-out forwards;
+}
+@keyframes explode{
+  from{transform:translate(0,0);opacity:1;}
+  to{transform:translate(var(--x),var(--y));opacity:0;}
+}
+
+/* Ring Animation */
+#ringBox{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  background:white;
+  color:#ff3f6c;
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 0 30px gold;
+  font-size:1.3em;
+  z-index:5;
+  animation:ringPop 1.2s forwards;
+}
+@keyframes ringPop{
+  to{transform:translate(-50%,-50%) scale(1);}
+}
+</style>
+</head>
+<body>
+
+<!-- Raabta Song -->
+<audio autoplay loop>
+  <source src="https://pagalfree.com/musics/128-Raabta%20-%20Agent%20Vinod%20128%20Kbps.mp3">
+</audio>
+
+<div class="card">
+  <div class="heart">❤️</div>
+  <img src="photo.jpg" alt="Riti & Sarvesh">
+  <h1>Riti ❤️ Sarvesh</h1>
+
+  <p id="question">
+    Kuch toh hai tujhse raabta 💫<br>
+    Will you be my Valentine? 🌹
+  </p>
+
+  <button class="yes" onclick="sayYes()">YES 💖</button>
+  <button class="no" onclick="sayNo()">NO 🙈</button>
+
+  <div id="message"></div>
+</div>
+
+<script>
+function sayNo(){
+  document.getElementById("message").innerHTML =
+  "You can’t say no my love,<br>you have to say yes my baby 💕";
+}
+
+function sayYes(){
+  document.getElementById("question").innerHTML =
+  "She said YES 💖";
+  document.getElementById("message").innerHTML =
+  "Forever starts now 💍";
+
+  fireworks();
+  showRing();
+
+  setTimeout(()=>{
+    window.open(
+      "https://wa.me/?text=She%20said%20YES!%20💍💖%20Riti%20❤️%20Sarvesh%20Forever",
+      "_blank"
+    );
+  },2000);
+}
+
+function fireworks(){
+  for(let i=0;i<90;i++){
+    let fw=document.createElement("div");
+    fw.className="firework";
+    fw.style.left=Math.random()*100+"vw";
+    fw.style.top=Math.random()*100+"vh";
+    fw.style.setProperty("--x",(Math.random()*400-200)+"px");
+    fw.style.setProperty("--y",(Math.random()*400-200)+"px");
+    fw.style.background=`hsl(${Math.random()*360},100%,70%)`;
+    document.body.appendChild(fw);
+    setTimeout(()=>fw.remove(),1200);
+  }
+}
+
+function showRing(){
+  let ring=document.createElement("div");
+  ring.id="ringBox";
+  ring.innerHTML="💍<br>Will you marry me?<br><strong>Riti ❤️ Sarvesh</strong>";
+  document.body.appendChild(ring);
+}
+</script>
+
+</body>
+</html>
